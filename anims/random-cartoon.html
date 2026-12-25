@@ -47,6 +47,7 @@
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
+            flex-wrap: wrap;
         }
 
         .container img {
@@ -58,6 +59,28 @@
             font-size: 10px;
             text-align: left;
             margin: 0;
+            flex: 1 1 200px;
+            min-width: 150px;
+        }
+
+        /* Обёртка для адаптивного iframe */
+        .iframe-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            aspect-ratio: 450 / 487;
+            flex: 0 0 auto;
+            flex-shrink: 0;
+        }
+
+        .iframe-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
         }
 
         .bottom-grass {
@@ -69,6 +92,24 @@
             margin: 0;
             padding: 0;
             vertical-align: bottom;
+        }
+
+        /* На узких экранах ставим текст под iframe */
+        @media (max-width: 700px) {
+            .container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .container p {
+                text-align: center;
+                flex: 1 1 auto;
+            }
+
+            .iframe-wrapper {
+                max-width: 100%;
+                margin: 0 auto;
+            }
         }
     </style>
 </head>
@@ -99,33 +140,45 @@
             <br>
             <br>
             <br>
+
             <p class="press-start-2p-regular" style="font-size: 25px;"><b>Жувачк</b></p>
             <div class="container">
-                <iframe src="https://www.multverse.ru/embed.php?id=329" allowtransparency="true" frameborder="0" width="450" height="487"></iframe>
+                <div class="iframe-wrapper">
+                    <iframe src="https://www.multverse.ru/embed.php?id=329" frameborder="0"></iframe>
+                </div>
                 <p class="press-start-2p-regular" style="font-size: 15px;"><b>Чувинг фейс.</b></p>
             </div>
             <br>
             <br>
             <br>
+
             <p class="press-start-2p-regular" style="font-size: 25px;"><b>Хэппи Денс</b></p>
             <div class="container">
-                <iframe src="https://www.multverse.ru/embed.php?id=341" allowtransparency="true" frameborder="0" width="450" height="487"></iframe>
+                <div class="iframe-wrapper">
+                    <iframe src="https://www.multverse.ru/embed.php?id=341" frameborder="0"></iframe>
+                </div>
                 <p class="press-start-2p-regular" style="font-size: 15px;"><b>вери, ВЕРИ хаппи.</b></p>
             </div>
             <br>
             <br>
             <br>
+
             <p class="press-start-2p-regular" style="font-size: 25px;"><b>Обновление Виндовс</b></p>
             <div class="container">
-                <iframe src="https://www.multverse.ru/embed.php?id=406" allowtransparency="true" frameborder="0" width="450" height="487"></iframe>
+                <div class="iframe-wrapper">
+                    <iframe src="https://www.multverse.ru/embed.php?id=406" frameborder="0"></iframe>
+                </div>
                 <p class="press-start-2p-regular" style="font-size: 15px;"><b>Мне в прошлый раз обновление виндовса поставило микрофон как динамик.</b></p>
             </div>
             <br>
             <br>
             <br>
+
             <p class="press-start-2p-regular" style="font-size: 25px;"><b>Друг.</b></p>
             <div class="container">
-                <iframe src="https://www.multverse.ru/embed.php?id=453" allowtransparency="true" frameborder="0" width="450" height="487"></iframe>
+                <div class="iframe-wrapper">
+                    <iframe src="https://www.multverse.ru/embed.php?id=453" frameborder="0"></iframe>
+                </div>
                 <p class="press-start-2p-regular" style="font-size: 15px;"><b>Стрёмная анимация на конкурс.</b></p>
             </div>
             <br>
